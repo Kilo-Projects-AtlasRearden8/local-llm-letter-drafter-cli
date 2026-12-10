@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+drafts/
+.drafts/
+.pytest_cache/
+.mypy_cache/
+*.egg

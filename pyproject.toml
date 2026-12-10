@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "letter-drafter"
+version = "1.0.0"
+description = "Draft appeal, complaint, and request letters locally through an OpenAI-compatible endpoint (default Ollama)"
+requires-python = ">=3.8"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "Asdale Dynamics, LLC"}]
+
+[project.scripts]
+letter-draft = "letterdrafter.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["letterdrafter*"]
