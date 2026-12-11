@@ -5,8 +5,8 @@
 A local-first Python CLI (`letter-draft`) that drafts appeal, complaint, and
 request letters through a configurable OpenAI-compatible endpoint (default
 Ollama at http://localhost:11434/v1). No API keys, no accounts, nothing leaves
-the user's machine except the request to their own endpoint. Drafts are written
-as Markdown files for review before sending.
+the user's machine except the request to their own endpoint. Drafts are saved
+as Markdown files for review before sending. Built by Asdale Dynamics, LLC.
 
 ### Files Created
 
@@ -32,7 +32,8 @@ as Markdown files for review before sending.
 - `tests/test_cli.py` — 4 offline subprocess smoke tests (--help, list-kinds,
   missing command, missing endpoint)
 - `tests/__init__.py` — package marker
-- `README.md` — Usage section with copy-paste commands; credits Asdale Dynamics, LLC
+- `README.md` — Usage section with copy-paste commands; beginner-friendly,
+  step-by-step, with Ollama setup and troubleshooting; credits Asdale Dynamics, LLC
 - `LICENSE` — MIT License with exact copyright line:
   "Copyright (c) 2026 Asdale Dynamics, LLC"
 - `.gitignore` — Python bytecode, build artifacts, drafts folder
@@ -55,7 +56,7 @@ letter-draft draft --kind appeal \
   --details "My doctor prescribed physical therapy after my injury, and the claim was denied as 'not medically necessary.' I am appealing because my doctor's notes document the injury and the need for therapy. I ask that you reverse the denial and approve coverage." \
   --output drafts/appeal.md
 
-# Use another OpenAI-compatible endpoint
+# Use another OpenAI-compatible endpoint (Ollama default)
 letter-draft draft --kind complaint \
   --base-url http://localhost:11434/v1 --model llama3.2 \
   --recipient "Riverbend Apartments Management Office" \
@@ -70,7 +71,7 @@ letter-draft draft --kind request --details-file facts.txt --output drafts/reque
 # Print draft to terminal instead of saving
 letter-draft draft --kind appeal --recipient "R" --sender "S" --subject "J" --details "D"
 
-# Run tests (offline, mocked endpoint)
+# Run tests (offline, mocked endpoint; no keys, no network)
 python3 -m unittest discover -s tests -v
 # or
 pytest -q
@@ -82,13 +83,13 @@ pytest -q
 - ✅ `letter-draft --help` and `letter-draft list-kinds` work
 - ✅ All 23 tests pass offline (`python3 -m unittest discover -s tests -v`)
 - ✅ All 23 tests pass under `pytest -q`
-- ✅ End-to-end against a real mock localhost endpoint: appeal letter drafted
-  and saved to Markdown with correct date, To/From/Re, body, and disclaimer
+- ✅ End-to-end against a real mock localhost endpoint: letters drafted and
+  saved to Markdown with correct date, To/From/Re, body, and disclaimer
 - ✅ CLI errors return non-zero exit and print `error:` to stderr
 - ✅ README has Usage section with copy-paste commands
 - ✅ LICENSE has exact required copyright line
 - ✅ README credits Asdale Dynamics, LLC
-- ✅ No stubs, TODOs, or placeholder content
+- ✅ No stubs, TODOs, or placeholder content in code
 - ✅ No .github/workflows files
 - ✅ No secrets, API keys, or personal data in files
 - ✅ Git initialized and committed (plain messages, no co-author trailers)
@@ -96,11 +97,20 @@ pytest -q
 
 ## Known Gaps / Limitations
 
-1. **No built-in model**: Default model `llama3.2` must be available on the configured endpoint (Ollama default). The user pulls the model themselves (e.g. `ollama pull llama3.2`).
-2. **Single endpoint**: No fallback endpoints or model catalog; one `--base-url` per run.
+1. **No built-in model**: Default model `llama3.2` must be available on the
+   configured endpoint (Ollama default). The user pulls the model themselves
+   (e.g. `ollama pull llama3.2`).
+2. **Single endpoint**: No fallback endpoints or model catalog; one
+   `--base-url` per run.
 3. **Markdown only**: Drafts are saved as Markdown; no PDF or DOCX export.
-4. **No address blocks**: Letters use To/From/Re lines rather than full postal address blocks; users can add addresses in `--details`.
-5. **Temperature fixed per run**: One `--temperature` value per invocation (default 0.4).
-6. **Education only**: The disclaimer states drafts are not legal or medical advice; intended for life-admin and small-business paperwork, not healthcare decisions.
+4. **No address blocks**: Letters use To/From/Re lines rather than full postal
+   address blocks; users can add addresses in `--details`.
+5. **Temperature fixed per run**: One `--temperature` value per invocation
+   (default 0.4).
+6. **Education only**: The disclaimer states drafts are not legal or medical
+   advice; intended for life-admin and small-business paperwork, not healthcare
+   decisions.
 
-These gaps are intentional scope limits to keep the tool small, tested, and verifiable. The core flow — endpoint → letter → Markdown file — is complete and functional.
+These gaps are intentional scope limits to keep the tool small, tested, and
+verifiable. The core flow — endpoint → letter → Markdown file — is complete and
+functional.
